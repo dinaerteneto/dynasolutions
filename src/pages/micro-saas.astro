@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import { projects } from "../data/projects";
 import SectionHeading from "../components/SectionHeading.astro";
 
-const slugs = new Set(["sisnanceiro", "vestezap"]);
+const slugs = new Set(["sisnanceiro", "vendapop"]);
 const produtos = projects.filter((p) => slugs.has(p.slug));
 ---
 
@@ -48,7 +48,7 @@ const produtos = projects.filter((p) => slugs.has(p.slug));
           </svg>
           <h3 class="font-bold text-lg">Produto, não projeto</h3>
           <p class="mt-2 text-text-secondary text-sm leading-relaxed">
-            Nada de protótipos descartáveis. Entreguei Sisnanceiro e VesteZap como produtos reais: multi-tenancy,
+            Nada de protótipos descartáveis. Entreguei Sisnanceiro e VendaPop como produtos reais: multi-tenancy,
             IA integrada, PWA, deploy automatizado. O mesmo rigor de engenharia de um produto com funding de série A.
           </p>
         </div>

@@ -41,13 +41,13 @@ export const projects: Project[] = [
     screenshot: "/portfolio-decolecompremios.png",
   },
   {
-    slug: "vestezap", name: "VesteZap", anonymized: false,
+    slug: "vendapop", name: "VendaPop", anonymized: false,
     context: "Micro-SaaS multi-tenant de e-commerce para moda feminina com finalização via WhatsApp.",
     challenge: "Criar uma plataforma multi-loja onde cada lojista tem catálogo, carrinho e checkout próprios, com pedidos fechados via WhatsApp — sem gateway de pagamento tradicional.",
     solution: "Arquitetura SOLID com Laravel 12 + React + PWA. Use Cases e Repositories separando responsabilidades. Multi-tenancy por tenant_id, notificações push Web Push, reCAPTCHA e integração WhatsApp.",
     result: "Plataforma SaaS em produção rodando em Docker, com frontend PWA (funciona como app nativo no celular), multi-loja isolada e checkout simplificado via WhatsApp.",
     stack: ["Laravel", "React", "TypeScript", "MySQL", "PWA", "WhatsApp API"],
-    screenshot: "/portfolio-vestezap.png", url: "https://vestezap.dynasolutions.com.br/",
+    screenshot: "/portfolio-vestezap.png", url: "https://vendapop.com.br/",
   },
 
 ];
