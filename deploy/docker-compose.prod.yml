@@ -1,0 +1,31 @@
+name: dynasolutions
+
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.web
+    container_name: dynasolutions-web
+    restart: unless-stopped
+    depends_on:
+      - php
+    networks:
+      - web
+      - internal
+
+  php:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.php
+    container_name: dynasolutions-php
+    restart: unless-stopped
+    volumes:
+      - ./config/email.php:/var/www/config/email.php:ro
+    networks:
+      - internal
+
+networks:
+  web:
+    external: true
+  internal:
+    driver: bridge

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+vendor/
+.git/
+.DS_Store
+.superpowers/
+.compozy/
+.qodo/
+docs/
