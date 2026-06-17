@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 const WHATSAPP = "5579981393307";
 const EMAIL = "contato@dynasolutions.com.br";
+const RECAPTCHA_SITE_KEY = "6Le7YhotAAAAAFRYNbc3S4PsrDUej96lSXTqszQN";
 ---
 <Base title="Contato · Dyna Solutions">
   <section class="mx-auto max-w-2xl px-6 py-16 sm:py-20">
@@ -12,6 +13,7 @@ const EMAIL = "contato@dynasolutions.com.br";
 
     <form action="/contact.php" method="POST" class="mt-10 space-y-4" data-reveal id="form">
       <input type="text" name="_website" class="hidden" tabindex="-1" autocomplete="off" />
+      <input type="hidden" name="recaptcha_token" id="recaptcha-token" />
       <input required name="name" placeholder="Seu nome" class="w-full rounded-xl bg-bg-raised border border-border-subtle px-4 py-3 outline-none focus:border-accent" />
       <input required type="email" name="email" placeholder="Seu e-mail" class="w-full rounded-xl bg-bg-raised border border-border-subtle px-4 py-3 outline-none focus:border-accent" />
       <textarea required name="message" rows="5" placeholder="Seu desafio / projeto" class="w-full rounded-xl bg-bg-raised border border-border-subtle px-4 py-3 outline-none focus:border-accent"></textarea>
@@ -24,28 +26,44 @@ const EMAIL = "contato@dynasolutions.com.br";
   </section>
 </Base>
 
+<script is:inline src="https://www.google.com/recaptcha/api.js?render=6Le7YhotAAAAAFRYNbc3S4PsrDUej96lSXTqszQN"></script>
 <script>
+  const SITE_KEY = "6Le7YhotAAAAAFRYNbc3S4PsrDUej96lSXTqszQN";
+
   const params = new URLSearchParams(window.location.search);
   const fb = document.getElementById("form-feedback");
   if (params.get("status") === "success") {
-    fb.className = "mt-6 rounded-xl border p-4 text-sm font-medium text-accent border-accent/40 bg-accent/10";
-    fb.textContent = "Mensagem enviada com sucesso! Responderei em até 24h.";
-    fb.classList.remove("hidden");
+    fb!.className = "mt-6 rounded-xl border p-4 text-sm font-medium text-accent border-accent/40 bg-accent/10";
+    fb!.textContent = "Mensagem enviada com sucesso! Responderei em até 24h.";
+    fb!.classList.remove("hidden");
     history.replaceState(null, "", "/contato");
   } else if (params.get("status") === "error") {
     const msg = params.get("msg") || "Erro ao enviar. Tente novamente.";
-    fb.className = "mt-6 rounded-xl border p-4 text-sm font-medium text-red-400 border-red-400/40 bg-red-400/10";
-    fb.textContent = msg;
-    fb.classList.remove("hidden");
+    fb!.className = "mt-6 rounded-xl border p-4 text-sm font-medium text-red-400 border-red-400/40 bg-red-400/10";
+    fb!.textContent = msg;
+    fb!.classList.remove("hidden");
     history.replaceState(null, "", "/contato");
   }
 
-  // Trava o botão ao enviar (evita duplo envio e dá feedback)
   const form = document.getElementById("form") as HTMLFormElement | null;
   const btn = document.getElementById("submit-btn") as HTMLButtonElement | null;
-  form?.addEventListener("submit", () => {
-    if (!btn) return;
+  const tokenInput = document.getElementById("recaptcha-token") as HTMLInputElement | null;
+
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!btn || !tokenInput) return;
+
     btn.disabled = true;
     btn.textContent = "Enviando…";
+
+    try {
+      await new Promise<void>((resolve) => (window as any).grecaptcha.ready(resolve));
+      const token = await (window as any).grecaptcha.execute(SITE_KEY, { action: "contact" });
+      tokenInput.value = token;
+    } catch {
+      // reCAPTCHA indisponível — envia mesmo assim, PHP valida pelo honeypot
+    }
+
+    form.submit();
   });
 </script>

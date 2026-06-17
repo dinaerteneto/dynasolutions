@@ -51,6 +51,26 @@ if (empty($config['password'])) {
     exit;
 }
 
+$recaptchaToken = trim($_POST['recaptcha_token'] ?? '');
+$recaptchaSecret = $config['recaptcha_secret'] ?? '';
+if ($recaptchaToken !== '' && $recaptchaSecret !== '') {
+    $ch = curl_init('https://www.google.com/recaptcha/api/siteverify');
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_POST, true);
+    curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query([
+        'secret'   => $recaptchaSecret,
+        'response' => $recaptchaToken,
+        'remoteip' => $_SERVER['REMOTE_ADDR'] ?? '',
+    ]));
+    $result = json_decode(curl_exec($ch), true);
+    curl_close($ch);
+    if (!($result['success'] ?? false) || ($result['score'] ?? 0) < 0.5) {
+        error_log('[contact.php] reCAPTCHA failed: score=' . ($result['score'] ?? 'n/a'));
+        header('Location: /contato?status=error&msg=' . urlencode('Verificação de segurança falhou. Tente novamente.'));
+        exit;
+    }
+}
+
 $mail = new PHPMailer(true);
 
 try {

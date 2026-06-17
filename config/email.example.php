@@ -10,4 +10,5 @@ return [
     'from_name'  => 'Dyna Solutions',
     'to'         => 'contato@dynasolutions.com.br',
     'to_name'    => 'Dyna Solutions - Contato',
+    'recaptcha_secret' => 'YOUR_RECAPTCHA_V3_SECRET_KEY',
 ];
