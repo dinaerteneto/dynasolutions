@@ -11,7 +11,7 @@ export const projects: Project[] = [
     solution: "Arquitetura modular DDD com Laravel 12 + React + PostgreSQL. IA integrada via Claude para categorização, importação de extratos e assistente Telegram. RLS no banco para isolamento entre contas.",
     result: "Produto próprio em produção com dashboard, extrato bancário, cartão de crédito, metas financeiras e bot Telegram para lançamentos por conversa.",
     stack: ["Laravel", "React", "PostgreSQL", "Redis", "LLM", "Telegram Bot"],
-    screenshot: "/portfolio-sisnanceiro.png", url: "https://sisnanceiro.com",
+    screenshot: "/portfolio-sisnanceiro.png", url: "https://sisnanceiro.dynasolutions.com.br/",
   },
   {
     slug: "acheistudios", name: "Achei Studios", anonymized: false,
