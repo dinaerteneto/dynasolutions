@@ -1,4 +1,5 @@
 .superpowers/
+.astro/
 node_modules/
 vendor/
 dist/
