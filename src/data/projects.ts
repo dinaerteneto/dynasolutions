@@ -49,5 +49,22 @@ export const projects: Project[] = [
     stack: ["Laravel", "React", "TypeScript", "MySQL", "PWA", "WhatsApp API"],
     screenshot: "/portfolio-vestezap.png", url: "https://vendapop.com.br/",
   },
-
+  {
+    slug: "dyna-apply", name: "DynaApply", anonymized: false,
+    context: "Produto SaaS para profissionais brasileiros que diagnostica currículos e gera versões otimizadas e compatíveis com ATS.",
+    challenge: "Analisar de forma inteligente currículos em múltiplos formatos (PDF, Word) e integrar com LLM para sugerir melhorias de aderência a vagas sem inventar experiências irreais.",
+    solution: "Plataforma desenvolvida com Laravel 12 + React e InertiaJS para o frontend. Utiliza Filament para painéis administrativos e integração avançada de parsing e inteligência artificial.",
+    result: "Em fase inicial/desenvolvimento com arquitetura moderna para análise de perfil e integração via LinkedIn OAuth.",
+    stack: ["Laravel 12", "React", "InertiaJS", "Filament", "LLM"],
+    screenshot: "/portfolio-placeholder-ai.svg",
+  },
+  {
+    slug: "casadetemporada", name: "Casa de Temporada", anonymized: false,
+    context: "Plataforma de gestão e aluguel de imóveis para temporada.",
+    challenge: "Gerenciar imóveis, disponibilidade e comunicação com usuários de forma eficiente e otimizada.",
+    solution: "Sistema robusto construído sobre o framework Yii 2 (PHP), integrando rotinas automatizadas (cron), proteção anti-spam com reCAPTCHA e envio de newsletters.",
+    result: "Plataforma estável focada na conversão de aluguéis e gestão simplificada dos imóveis.",
+    stack: ["PHP", "Yii 2", "MySQL", "Cron Jobs"],
+    screenshot: "/portfolio-casadetemporada.png", url: "https://casadetemporada.dynasolutions.com.br",
+  },
 ];
