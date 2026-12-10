@@ -1,0 +1,86 @@
+---
+import Mark from "./Mark.astro";
+import { byKind } from "../data/projects";
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const links = [
+  { href: "/servicos", label: "Serviços" },
+  { href: "/portfolio", label: "Cases" },
+  { href: "/produtos", label: "Produtos" },
+  { href: "/sobre", label: "Sobre" },
+];
+const noAr = byKind("produto").filter((p) => p.status === "no-ar").length;
+const year = new Date().getFullYear();
+---
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a href="/" class="brand" aria-label="Dyna Solutions, página inicial">
+      <span data-brand-mark><Mark seed="dynasolutions:negocio" size={40} /></span>
+      <span class="brand-t"><b>Dinaerte Neto</b><span>Dyna Solutions</span></span>
+    </a>
+    <button id="menu-toggle" class="menu-btn btn btn-ghost" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="nav" aria-label="Principal" data-open="false">
+      {links.map((l) => <a href={l.href} class="nav-a" aria-current={path === l.href ? "page" : undefined}>{l.label}</a>)}
+      <a href="/produtos" class="chip"><span class="dot" style="background: var(--color-sea)"></span>Sistemas no ar <span class="num">{String(noAr).padStart(2, "0")}</span></a>
+      <a href="/contato" class="btn btn-primary nav-cta">Agendar diagnóstico</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo"><slot /></main>
+
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div class="ftr-brand">
+      <Mark seed="dynasolutions:negocio" size={56} />
+      <div>
+        <p class="ftr-name">Dinaerte Neto · Dyna Solutions</p>
+        <p class="ftr-sub">Consultoria em engenharia de software · Aracaju/SE · atendimento remoto</p>
+      </div>
+    </div>
+    <ul class="ftr-links">
+      <li><a href="https://wa.me/5579981393307" rel="noopener">WhatsApp</a></li>
+      <li><a href="mailto:contato@dynasolutions.com.br">contato@dynasolutions.com.br</a></li>
+      <li><a href="https://www.linkedin.com/in/dinaerte-neto" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/dinaerteneto" rel="noopener">GitHub</a></li>
+    </ul>
+    <p class="ftr-copy meta">© {year} Dyna Solutions</p>
+  </div>
+</footer>
+
+<style>
+  .hdr { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--color-night) 88%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--color-line); }
+  .hdr-in { display: flex; align-items: center; gap: 24px; min-height: 76px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand-t { display: grid; line-height: 1.15; }
+  .brand-t b { font-weight: 700; font-size: 1.02rem; }
+  .brand-t span { color: var(--color-soft); font-size: 0.85rem; }
+  .nav { display: flex; align-items: center; gap: 26px; margin-left: auto; }
+  .nav-a { text-decoration: none; color: var(--color-soft); font-weight: 500; }
+  .nav-a:hover, .nav-a[aria-current="page"] { color: var(--color-mist); }
+  .nav-a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.5em; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--color-line-2); border-radius: 999px; padding: 6px 12px; font-size: 0.88rem; color: var(--color-soft); text-decoration: none; }
+  .chip:hover { border-color: var(--color-soft); color: var(--color-mist); }
+  .nav-cta { min-height: 44px; }
+  .menu-btn { display: none; margin-left: auto; min-height: 42px; }
+
+  .ftr { border-top: 1px solid var(--color-line); margin-top: 96px; }
+  .ftr-in { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px 48px; padding-block: 48px 40px; align-items: start; }
+  .ftr-brand { display: flex; gap: 16px; align-items: center; }
+  .ftr-name { font-weight: 700; }
+  .ftr-sub { color: var(--color-soft); font-size: 0.95rem; }
+  .ftr-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; justify-items: start; }
+  .ftr-links a { color: var(--color-soft); text-decoration: none; }
+  .ftr-links a:hover { color: var(--color-mist); text-decoration: underline; }
+  .ftr-copy { grid-column: 1 / -1; }
+
+  @media (max-width: 1023px) {
+    .menu-btn { display: inline-flex; }
+    .hdr-in { flex-wrap: wrap; }
+    .nav { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 4px; padding: 8px 0 16px; }
+    .nav[data-open="true"] { display: flex; }
+    .nav-a { padding: 12px 4px; font-size: 1.1rem; border-bottom: 1px solid var(--color-line); }
+    .chip { align-self: flex-start; margin-top: 10px; }
+    .nav-cta { justify-content: center; margin-top: 10px; }
+    .ftr-in { grid-template-columns: 1fr; }
+  }
+</style>

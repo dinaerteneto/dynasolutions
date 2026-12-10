@@ -1,25 +1,27 @@
 ---
 import Base from "../layouts/Base.astro";
-import { services } from "../data/services";
-const details: Record<string, string> = {
-  mvp: "Construo seu produto do zero em escopo fechado, com tech spec acordada, entregas incrementais e foco em algo que vai para produção — não um protótipo descartável.",
-  squad: "Entro como engenheiro sênior no seu time ou agência para destravar entregas, revisar arquitetura e elevar a barra técnica, sem o custo de uma contratação fixa.",
-  automacao: "Conecto sistemas, crio integrações com APIs e webhooks, e automatizo processos manuais usando filas e — quando faz sentido — IA, com gates de validação.",
-  diagnostico: "Uma análise independente da sua arquitetura, código e postura de segurança, com um relatório acionável de riscos e próximos passos. A melhor porta de entrada.",
-};
+import PageHead from "../components/PageHead.astro";
+import ServiceRows from "../components/ServiceRows.astro";
+import CloseCta from "../components/CloseCta.astro";
+import { channels, channelOrder } from "../data/services";
 ---
-<Base title="Serviços · Dyna Solutions">
-  <section class="mx-auto max-w-4xl px-6 py-16 sm:py-20">
-    <h1 class="text-4xl font-extrabold tracking-tight" data-reveal>Serviços</h1>
-    <div class="mt-12 space-y-6">
-      {services.map((s) => (
-        <article id={s.slug} class="rounded-2xl border border-border-subtle bg-bg-raised p-6 md:p-8 scroll-mt-24" data-reveal>
-          <h2 class="text-2xl font-bold">{s.title}</h2>
-          <p class="mt-2 text-accent">{s.tagline}</p>
-          <p class="mt-4 text-text-secondary">{details[s.slug]}</p>
-          <a href="/contato" class="mt-6 inline-block text-accent hover:underline">Quero conversar sobre isso →</a>
-        </article>
+<Base title="Serviços · Dinaerte Neto | Dyna Solutions" description="Integrações com ERP, automação com RPA, sistemas sob medida, diagnóstico de arquitetura, MVP e Micro-SaaS, IA aplicada, infraestrutura e modernização de legado.">
+  <PageHead title="Serviços" kicker="Consultoria e desenvolvimento">
+    Cada serviço mostra os projetos em que já foi feito. Escolha o seu perfil e os que mais combinam ficam em destaque.
+    <div slot="after" class="seg-wrap" role="group" aria-label="Quem é você?">
+      {channelOrder.filter((c) => c !== "recrutador").map((c) => (
+        <button type="button" class="seg" data-set-canal={c} aria-pressed="false">{channels[c].label}</button>
       ))}
     </div>
-  </section>
+  </PageHead>
+  <section class="wrap list"><ServiceRows level={2} /></section>
+  <CloseCta title="Não sabe qual serviço é o seu?" text="Comece pelo diagnóstico. Em uma conversa eu entendo o problema e indico o caminho." href="/contato?assunto=diagnostico" label="Agendar diagnóstico" secondaryHref="https://wa.me/5579981393307" secondaryLabel="Falar no WhatsApp" />
 </Base>
+<style>
+  .list { padding-top: 56px; }
+  .seg-wrap { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; background: var(--color-night); border: 1px solid var(--color-line); }
+  .seg { appearance: none; border: 0; background: transparent; color: var(--color-soft); font: 600 0.95rem var(--font-sans); min-height: 42px; padding: 0 18px; border-radius: 999px; cursor: pointer; transition: background-color .2s ease-out, color .2s ease-out; }
+  .seg:hover { color: var(--color-mist); }
+  .seg[aria-pressed="true"] { background: var(--accent); color: var(--color-night); }
+  @media (max-width: 699px) { .seg-wrap { border-radius: 20px; } .seg { border-radius: 16px; } }
+</style>

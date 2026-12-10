@@ -1,38 +1,85 @@
 ---
 import Base from "../layouts/Base.astro";
+import SectionBar from "../components/SectionBar.astro";
+import PageHead from "../components/PageHead.astro";
+import Mark from "../components/Mark.astro";
+const trajetoria = [
+  { y: "2007", r: "Analista de Sistemas", o: "RENAC", d: "Automação de processos e consultas SQL complexas." },
+  { y: "2008", r: "Analista Programador PHP", o: "Datto Inc.", d: "Sistemas completos em PHP (Zend, MySQL), do planejamento à entrega." },
+  { y: "2010", r: "Analista Programador PHP Sênior", o: "Studiorama", d: "Rede social corporativa com conversão de vídeo via FFmpeg." },
+  { y: "2013", r: "Analista Programador", o: "Fastmind", d: "Micro-framework de robôs para baixar, descompactar e importar dados." },
+  { y: "2014", r: "Analista Programador Sênior", o: "Vivo Empresas", d: "Migração de legado para Yii2 e liderança de equipe." },
+  { y: "2016", r: "Analista Desenvolvedor", o: "CrossX Solutions", d: "Financeiro e faturamento em Laravel; queries de minutos para segundos; split de pagamento." },
+  { y: "2018", r: "Analista Desenvolvedor", o: "Banco Carrefour", d: "Esteira de desenvolvimento e deploys em Node.js." },
+  { y: "2019", r: "Engenheiro de Software", o: "Mediação Online", d: "Serverless na AWS com Python; liderança de equipe." },
+  { y: "2021", r: "Engenheiro de Software Sênior", o: "Empresa global de mídia digital", d: "Serviços em Go de baixa latência, CI/CD e trunk-based development." },
+  { y: "2023", r: "Engenheiro de Software Sênior", o: "Healthtech de farmácia", d: "Busca de medicamentos (Python, Typesense, Nuxt), Kotlin, serverless e RPA." },
+  { y: "2025", r: "Engenheiro de Software Sênior", o: "Plataforma de RPA para seguros", d: "Integrações .NET com 8 fontes de Procon, APM e resiliência." },
+  { y: "2026", r: "Engenheiro de Software Sênior", o: "Editora com 10+ produtos", d: "Infra compartilhada com Docker e Traefik, observabilidade e integração com ERP." },
+];
+const stack = ["Node.js / TypeScript", "Python", "PHP / Laravel", "C# / .NET", "Go", "Ruby on Rails", "Kotlin", "Flutter", "React / Nuxt", "PostgreSQL", "MySQL", "Redis", "AWS", "Docker / K8s", "Grafana / Loki"];
 ---
-<Base title="Sobre · Dyna Solutions">
-  <section class="mx-auto max-w-4xl px-6 py-16 sm:py-20">
-    <p class="font-mono text-sm text-accent" data-reveal>// quem está por trás</p>
-    <h1 class="mt-3 text-4xl font-extrabold tracking-tight" data-reveal>Sobre a Dyna Solutions</h1>
-    <div class="mt-8 grid md:grid-cols-3 gap-8 md:gap-12 items-start">
-      <div class="md:col-span-2 space-y-5 text-text-secondary text-base sm:text-lg" data-reveal>
-        <p>Sou engenheiro de software sênior full-stack. Ao longo dos anos construí sistemas em produção com Laravel, Node.js, Go, Ruby on Rails e Flutter — de MVPs a arquiteturas orientadas a eventos e multi-tenant.</p>
-        <p>A Dyna Solutions é como ofereço esse trabalho de forma independente: engenharia sênior com critério, integrando IA ao processo para entregar com mais velocidade e qualidade, sem abrir mão de decisões sólidas de arquitetura e segurança.</p>
-        <p>Acredito em escopos claros, entregas incrementais e evidência do que funciona. Se isso faz sentido pra você, vamos conversar.</p>
-      </div>
-      <div class="flex justify-center md:justify-end" data-reveal>
-        <div class="photo-frame w-60 max-w-full">
-          <img src="/me.jpeg" alt="Foto de perfil" width="240" height="240" class="w-full h-auto" />
-          <span class="photo-tint"></span>
-        </div>
+<Base title="Sobre · Dinaerte Neto | Dyna Solutions" description="Dinaerte Neto: consultor e engenheiro de software sênior desde 2007, de Aracaju/SE, atendendo remoto. Trajetória, stack e currículo.">
+  <PageHead title="Dinaerte Neto" kicker="Consultor e engenheiro de software sênior · Aracaju/SE">
+    Construo e mantenho sistemas em produção desde 2007: de lojas e sistemas para pequenos negócios a integrações críticas com ERPs em empresas grandes.
+  </PageHead>
+
+  <section class="wrap intro">
+    <div class="txt">
+      <p>A Dyna Solutions é como ofereço esse trabalho de forma independente, como consultor. Também crio produtos próprios, como o Sisnanceiro e o VendaPop, que mantenho no ar.</p>
+      <p>Trabalho com escopo claro, entregas pequenas e evidência do que funciona. Uso IA para acelerar o que é repetível; arquitetura, segurança e decisões de produto continuam sendo julgamento meu.</p>
+      <div class="cv">
+        <a href="/DINAERTE_NETO_CV_2026.pdf" download class="btn btn-primary">Baixar currículo (PDF)</a>
+        <a href="https://www.linkedin.com/in/dinaerte-neto" rel="noopener" class="btn btn-ghost">LinkedIn</a>
       </div>
     </div>
-    <div class="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border-subtle bg-bg-raised p-6" data-reveal>
-      <div class="flex items-center gap-4">
-        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-        </div>
-        <div>
-          <p class="font-semibold">Currículo</p>
-          <p class="text-sm text-text-muted">DINAERTE_NETO_CV_2026.pdf</p>
-        </div>
-      </div>
-      <a href="/DINAERTE_NETO_CV_2026.pdf" download class="flex items-center gap-2 rounded-xl bg-accent text-accent-ink font-semibold px-5 py-2.5 hover:brightness-110 transition text-sm">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        Baixar CV
-      </a>
-    </div>
-    <a href="/contato" class="mt-10 inline-block rounded-xl bg-accent text-accent-ink font-bold px-6 py-3" data-reveal>Falar comigo →</a>
+    <figure class="photo">
+      <img src="/me.jpeg" alt="Dinaerte Neto" width="480" height="480" />
+    </figure>
+  </section>
+
+  <section class="wrap sec">
+    <SectionBar title="Trajetória" id="trajetoria">De 2007 até agora. Empresas sob sigilo aparecem pelo setor.</SectionBar>
+    <ol class="line">
+      {trajetoria.slice().reverse().map((t, i) => (
+        <li class={i === 0 ? "now" : ""}>
+          <span class="num y">{t.y}</span>
+          <div>
+            <p class="o">{t.o}{i === 0 && <span class="now-tag">atual</span>}</p>
+            <p class="r">{t.r}</p>
+            <p class="d">{t.d}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap sec">
+    <SectionBar title="Stack" id="stack" />
+    <ul class="stack">{stack.map((s) => <li><Mark seed={`stack:${s}`} size={20} />{s}</li>)}</ul>
   </section>
 </Base>
+<style>
+  .intro { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 56px; align-items: start; padding-top: 64px; }
+  .txt { display: grid; gap: 18px; font-size: 1.15rem; color: var(--color-soft); max-width: 62ch; }
+  .cv { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+  .photo { margin: 0; border-radius: 20px; overflow: hidden; border: 1px solid var(--color-line); }
+  .photo img { display: block; width: 100%; height: auto; filter: grayscale(0.15); }
+  .sec { padding-top: 96px; display: grid; gap: 28px; }
+  .line { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-line); }
+  .line li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--color-line); }
+  .y { font-size: 1.6rem; color: var(--color-soft); line-height: 1.2; }
+  .now .y { color: var(--accent); }
+  .o { font-size: 1.25rem; font-weight: 650; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .now-tag { font: 600 0.75rem var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--color-night); background: var(--accent); border-radius: 999px; padding: 2px 10px; }
+  .r { color: var(--color-mist); margin-top: 2px; }
+  .d { color: var(--color-soft); margin-top: 4px; max-width: 68ch; }
+  .stack { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 0; }
+  .stack li { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--color-line-2); border-radius: 999px; padding: 6px 14px 6px 8px; font-weight: 500; }
+  @media (max-width: 899px) {
+    .intro { grid-template-columns: 1fr; gap: 32px; }
+    .photo { max-width: 320px; }
+    .line li { grid-template-columns: 64px minmax(0, 1fr); gap: 14px; }
+    .y { font-size: 1.2rem; }
+  }
+</style>

@@ -7,3 +7,7 @@ dist/
 docs/
 config/email.php
 .compozy/
+.impeccable/review/
+.impeccable/reference/
+.impeccable/mocks/
+.impeccable/questions/

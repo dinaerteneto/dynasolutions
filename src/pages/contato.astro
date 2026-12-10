@@ -1,27 +1,37 @@
 ---
 import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
 const WHATSAPP = "5579981393307";
 const EMAIL = "contato@dynasolutions.com.br";
-const RECAPTCHA_SITE_KEY = "6Le7YhotAAAAAFRYNbc3S4PsrDUej96lSXTqszQN";
 ---
-<Base title="Contato · Dyna Solutions">
-  <section class="mx-auto max-w-2xl px-6 py-16 sm:py-20">
-    <h1 class="text-4xl font-extrabold tracking-tight" data-reveal>Vamos conversar</h1>
-    <p class="mt-4 text-text-secondary" data-reveal>Conte seu desafio. Respondo pessoalmente.</p>
-
-    <div id="form-feedback" class="hidden mt-6 rounded-xl border p-4 text-sm font-medium"></div>
-
-    <form action="/contact.php" method="POST" class="mt-10 space-y-4" data-reveal id="form">
-      <input type="text" name="_website" class="hidden" tabindex="-1" autocomplete="off" />
-      <input type="hidden" name="recaptcha_token" id="recaptcha-token" />
-      <input required name="name" placeholder="Seu nome" class="w-full rounded-xl bg-bg-raised border border-border-subtle px-4 py-3 outline-none focus:border-accent" />
-      <input required type="email" name="email" placeholder="Seu e-mail" class="w-full rounded-xl bg-bg-raised border border-border-subtle px-4 py-3 outline-none focus:border-accent" />
-      <textarea required name="message" rows="5" placeholder="Seu desafio / projeto" class="w-full rounded-xl bg-bg-raised border border-border-subtle px-4 py-3 outline-none focus:border-accent"></textarea>
-      <button type="submit" id="submit-btn" class="rounded-xl bg-accent text-accent-ink font-bold px-6 py-3 hover:brightness-110 transition disabled:opacity-60 disabled:cursor-not-allowed">Enviar →</button>
-    </form>
-    <div class="mt-8 flex flex-wrap gap-4 text-sm" data-reveal>
-      <a href={`https://wa.me/${WHATSAPP}`} class="text-accent hover:underline">WhatsApp</a>
-      <a href={`mailto:${EMAIL}`} class="text-accent hover:underline">{EMAIL}</a>
+<Base title="Contato · Dinaerte Neto | Dyna Solutions" description="Fale com Dinaerte Neto pelo WhatsApp, e-mail ou formulário. Resposta pessoal em até 24h.">
+  <PageHead title="Vamos conversar" kicker="Resposta pessoal em até 24h">
+    Conte o problema em poucas linhas. Se fizer sentido, o próximo passo é um diagnóstico.
+  </PageHead>
+  <section class="wrap grid">
+    <div class="panel form-panel">
+      <h2 class="ft">Formulário</h2>
+      <div id="form-feedback" class="feedback" role="status" hidden></div>
+      <form action="/contact.php" method="POST" id="form" class="form">
+        <input type="text" name="_website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <input type="hidden" name="recaptcha_token" id="recaptcha-token" />
+        <label class="field"><span>Seu nome</span><input required name="name" autocomplete="name" /></label>
+        <label class="field"><span>Seu e-mail</span><input required type="email" name="email" autocomplete="email" /></label>
+        <label class="field"><span>O que você precisa</span><textarea required name="message" rows="6" id="message"></textarea></label>
+        <button type="submit" id="submit-btn" class="btn btn-primary">Enviar mensagem</button>
+        <p class="fine">Protegido por reCAPTCHA. Seus dados servem só para eu responder.</p>
+      </form>
+    </div>
+    <div class="side">
+      <a class="panel direct" href={`https://wa.me/${WHATSAPP}`} rel="noopener">
+        <span class="k">WhatsApp</span><span class="v num">(79) 98139-3307</span><span class="go">Abrir conversa</span>
+      </a>
+      <a class="panel direct" href={`mailto:${EMAIL}`}>
+        <span class="k">E-mail</span><span class="v v-mail">{EMAIL}</span><span class="go">Escrever</span>
+      </a>
+      <a class="panel direct" href="https://www.linkedin.com/in/dinaerte-neto" rel="noopener">
+        <span class="k">LinkedIn</span><span class="v">dinaerte-neto</span><span class="go">Ver perfil</span>
+      </a>
     </div>
   </section>
 </Base>
@@ -29,19 +39,35 @@ const RECAPTCHA_SITE_KEY = "6Le7YhotAAAAAFRYNbc3S4PsrDUej96lSXTqszQN";
 <script is:inline src="https://www.google.com/recaptcha/api.js?render=6Le7YhotAAAAAFRYNbc3S4PsrDUej96lSXTqszQN"></script>
 <script>
   const SITE_KEY = "6Le7YhotAAAAAFRYNbc3S4PsrDUej96lSXTqszQN";
+  const assuntos: Record<string, string> = {
+    diagnostico: "Quero um diagnóstico de arquitetura e código.",
+    whatsapp: "Quero uma loja ou catálogo com pedido no WhatsApp.",
+    automacao: "Quero automatizar uma tarefa repetida da minha equipe.",
+    sistema: "Preciso de um sistema sob medida para a minha operação.",
+    site: "Preciso de um site ou página de venda.",
+    mvp: "Tenho uma ideia de produto e quero construir um MVP.",
+    ia: "Quero usar IA no meu produto ou processo.",
+    integracao: "Preciso integrar sistemas (ERP, loja, CRM, APIs).",
+    squad: "Preciso de um desenvolvedor sênior no meu time.",
+    infra: "Preciso organizar infraestrutura, deploy e monitoramento.",
+    legado: "Tenho um sistema legado que precisa evoluir.",
+  };
 
   const params = new URLSearchParams(window.location.search);
-  const fb = document.getElementById("form-feedback");
+  const fb = document.getElementById("form-feedback")!;
+  const msg = document.getElementById("message") as HTMLTextAreaElement | null;
+  const assunto = params.get("assunto");
+  if (assunto && assuntos[assunto] && msg && !msg.value) msg.value = assuntos[assunto] + "\n\n";
+
   if (params.get("status") === "success") {
-    fb!.className = "mt-6 rounded-xl border p-4 text-sm font-medium text-accent border-accent/40 bg-accent/10";
-    fb!.textContent = "Mensagem enviada com sucesso! Responderei em até 24h.";
-    fb!.classList.remove("hidden");
+    fb.dataset.kind = "ok";
+    fb.textContent = "Mensagem enviada. Respondo em até 24h.";
+    fb.hidden = false;
     history.replaceState(null, "", "/contato");
   } else if (params.get("status") === "error") {
-    const msg = params.get("msg") || "Erro ao enviar. Tente novamente.";
-    fb!.className = "mt-6 rounded-xl border p-4 text-sm font-medium text-red-400 border-red-400/40 bg-red-400/10";
-    fb!.textContent = msg;
-    fb!.classList.remove("hidden");
+    fb.dataset.kind = "error";
+    fb.textContent = (params.get("msg") || "Não consegui enviar.") + " Tente de novo ou fale pelo WhatsApp.";
+    fb.hidden = false;
     history.replaceState(null, "", "/contato");
   }
 
@@ -52,18 +78,40 @@ const RECAPTCHA_SITE_KEY = "6Le7YhotAAAAAFRYNbc3S4PsrDUej96lSXTqszQN";
   form?.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!btn || !tokenInput) return;
-
     btn.disabled = true;
     btn.textContent = "Enviando…";
-
     try {
       await new Promise<void>((resolve) => (window as any).grecaptcha.ready(resolve));
-      const token = await (window as any).grecaptcha.execute(SITE_KEY, { action: "contact" });
-      tokenInput.value = token;
+      tokenInput.value = await (window as any).grecaptcha.execute(SITE_KEY, { action: "contact" });
     } catch {
-      // reCAPTCHA indisponível — envia mesmo assim, PHP valida pelo honeypot
+      // reCAPTCHA indisponível: envia mesmo assim, o PHP valida pelo honeypot
     }
-
     form.submit();
   });
 </script>
+
+<style>
+  .grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px; padding-top: 56px; align-items: start; }
+  .form-panel { padding: clamp(22px, 3vw, 32px); }
+  .ft { font-size: 1.4rem; font-weight: 650; }
+  .form { display: grid; gap: 18px; margin-top: 18px; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
+  .field { display: grid; gap: 8px; font-weight: 500; }
+  .field input, .field textarea { background: var(--color-night); color: var(--color-mist); border: 1px solid var(--color-line-2); border-radius: 12px; padding: 14px 16px; font: inherit; }
+  .field input:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+  .field input:user-invalid, .field textarea:user-invalid { border-color: var(--color-danger); }
+  .form .btn { justify-self: start; }
+  .form .btn:disabled { cursor: progress; opacity: 0.7; }
+  .fine { color: var(--color-soft); font-size: 0.92rem; }
+  .feedback { margin-top: 14px; border-radius: 12px; padding: 14px 16px; font-weight: 600; }
+  .feedback[data-kind="ok"] { background: var(--color-sea); color: var(--color-night); }
+  .feedback[data-kind="error"] { background: var(--color-danger); color: var(--color-night); }
+  .side { display: grid; gap: 14px; }
+  .direct { display: grid; gap: 4px; padding: 20px 24px; text-decoration: none; transition: border-color .2s ease-out; }
+  .direct:hover { border-color: var(--color-line-2); }
+  .direct .k { color: var(--color-soft); font-size: 0.9rem; }
+  .direct .v { font-size: 1.5rem; font-weight: 600; overflow-wrap: anywhere; }
+  .direct .v-mail { font-size: 1.15rem; }
+  .direct .go { color: var(--accent); font-weight: 600; font-size: 0.95rem; margin-top: 4px; }
+  @media (max-width: 899px) { .grid { grid-template-columns: 1fr; } }
+</style>

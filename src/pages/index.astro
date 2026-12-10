@@ -1,21 +1,229 @@
 ---
 import Base from "../layouts/Base.astro";
-import Hero from "../components/home/Hero.astro";
-import Proof from "../components/home/Proof.astro";
-import Pains from "../components/home/Pains.astro";
-import About from "../components/home/About.astro";
-import Services from "../components/home/Services.astro";
-import PortfolioHighlights from "../components/home/PortfolioHighlights.astro";
-import HowIWork from "../components/home/HowIWork.astro";
-import FinalCta from "../components/home/FinalCta.astro";
+import SectionBar from "../components/SectionBar.astro";
+import ChannelCta from "../components/ChannelCta.astro";
+import ServiceRows from "../components/ServiceRows.astro";
+import Mark from "../components/Mark.astro";
+import Field from "../components/Field.astro";
+import Arrow from "../components/Arrow.astro";
+import { channels, channelOrder } from "../data/services";
+import { byKind, projects } from "../data/projects";
+import { results } from "../data/results";
+import { seedCode } from "../lib/gen";
+
+const produtos = byKind("produto");
+const destaque = produtos.filter((p) => p.screenshot).slice(0, 2);
+const outros = produtos.filter((p) => !destaque.includes(p));
+const nameOf = (slug: string) => projects.find((p) => p.slug === slug)?.name ?? slug;
+
+const passos = [
+  { t: "Diagnóstico", d: "Entendo a rotina, o problema e o que já existe antes de propor qualquer coisa." },
+  { t: "Plano por escrito", d: "Escopo, prazo e decisões técnicas documentados. Você sabe o que vai receber." },
+  { t: "Entregas semanais", d: "Partes funcionando a cada semana, não um pacote grande no fim." },
+  { t: "No ar e medido", d: "Deploy, monitoramento e ajuste com uso real, até o resultado aparecer." },
+];
 ---
 <Base>
-  <Hero />
-  <Proof />
-  <Pains />
-  <Services />
-  <PortfolioHighlights />
-  <HowIWork />
-  <About />
-  <FinalCta />
+  <section class="hero" aria-labelledby="hero-t">
+    <Field class="hero-field" />
+    <div class="wrap hero-in">
+      <div class="hero-main">
+        <h1 id="hero-t" class="hero-t">Sistemas que resolvem a operação. <span>Com resultado que dá para medir.</span></h1>
+        <p class="lede hero-lede">
+          Sou Dinaerte Neto, engenheiro de software sênior desde 2007. Integro ERPs, automatizo rotinas e construo sistemas e produtos sob medida, do diagnóstico ao sistema no ar.
+        </p>
+        <div class="actions">
+          <ChannelCta />
+          <a href="#resultados" class="btn btn-ghost">Ver resultados</a>
+        </div>
+      </div>
+
+      <div class="hero-side">
+        <div class="panel who" role="group" aria-labelledby="who-t">
+          <div class="who-top">
+            <p id="who-t" class="panel-head"><span class="dot"></span>Quem é você?</p>
+            {channelOrder.map((c) => <span class="num who-seed" data-for-canal={c}>{seedCode(`dynasolutions:${c}`)}</span>)}
+          </div>
+          <div class="who-seg">
+            {channelOrder.map((c) => (
+              <button type="button" class="seg" data-set-canal={c} aria-pressed={c === "negocio" ? "true" : "false"}>{channels[c].short}</button>
+            ))}
+          </div>
+          <div class="who-body">
+            <span data-canal-mark style="width:72px;height:72px" class="who-mark"><Mark seed="dynasolutions:negocio" size={72} /></span>
+            {channelOrder.map((c) => <p class="who-head" data-for-canal={c} aria-live="polite">{channels[c].headline}</p>)}
+          </div>
+        </div>
+
+        <div class="panel proof" aria-labelledby="proof-t">
+          <p id="proof-t" class="panel-head"><span class="dot" style="background: var(--color-sea)"></span>Resultados medidos</p>
+          <ul class="proof-list">
+            {results.slice(0, 3).map((r) => (
+              <li><a href={`/portfolio#${r.slug}`}><span class="num proof-n">{r.n}</span><span class="proof-l">{r.label}</span></a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="resultados">
+    <SectionBar title="Resultados, não promessas" id="resultados">
+      Trabalhos de consultoria em empresas de seguros, saúde e educação. Os clientes ficam sob sigilo; os números são os do projeto.
+    </SectionBar>
+    <ol class="res">
+      {results.map((r) => (
+        <li class="res-row">
+          <Mark seed={`case:${r.slug}`} size={56} />
+          <span class="num res-n">{r.n}</span>
+          <div class="res-t">
+            <p class="res-l">{r.label}</p>
+            <p class="meta">{r.sector} · {nameOf(r.slug)}</p>
+          </div>
+          <a class="res-go" href={`/portfolio#${r.slug}`} aria-label={`Ver o case: ${nameOf(r.slug)}`}><Arrow /></a>
+        </li>
+      ))}
+    </ol>
+    <a href="/portfolio" class="btn btn-ghost more">Todos os cases<Arrow /></a>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="servicos">
+    <SectionBar title="Como posso ajudar" id="servicos">
+      Os serviços que combinam com o seu perfil ficam em destaque. Todos feitos por mim, do diagnóstico ao deploy.
+    </SectionBar>
+    <ServiceRows compact />
+  </section>
+
+  <section class="sec wrap" aria-labelledby="como-t">
+    <SectionBar title="Como eu trabalho" id="como-t" />
+    <ol class="steps">
+      {passos.map((s, i) => (
+        <li class="step">
+          <span class="num step-n">{String(i + 1).padStart(2, "0")}</span>
+          <h3 class="step-t">{s.t}</h3>
+          <p>{s.d}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="lede ia">Uso IA no processo para acelerar o que é repetível. Arquitetura, segurança e decisões de produto continuam sendo julgamento meu.</p>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="produtos-t">
+    <SectionBar title="Produtos que eu mantenho no ar" id="produtos-t">
+      Sistemas que criei e opero. São a prova mais direta de que o que eu entrego continua funcionando.
+    </SectionBar>
+    <div class="prod">
+      {destaque.map((p) => (
+        <a class="shot" href={`/produtos#${p.slug}`}>
+          <img src={p.screenshot} alt={`Tela do ${p.name}`} loading="lazy" width="1280" height="720" />
+          <span class="shot-cap"><b>{p.name}</b><span>{p.result}</span></span>
+        </a>
+      ))}
+    </div>
+    <ul class="prod-more">
+      {outros.map((p) => (
+        <li><a href={`/produtos#${p.slug}`}><Mark seed={`case:${p.slug}`} size={28} /><span>{p.name}</span><span class="status" data-status={p.status}></span></a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="close-t">
+    <div class="close panel">
+      <Field class="close-field" />
+      <div class="close-in">
+        <h2 id="close-t" class="close-t">Vamos olhar o seu problema juntos?</h2>
+        <p class="lede">Conte em poucas linhas. Respondo pessoalmente em até 24h.</p>
+        <div class="actions">
+          <ChannelCta />
+          <a href="/contato" class="btn btn-ghost">Usar o formulário</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </Base>
+
+<style>
+  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--color-line); }
+  .hero :global(.hero-field) { left: 35%; opacity: 0.9; }
+  .hero-in { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; padding-block: 72px 80px; align-items: center; }
+    .hero-t { font-size: clamp(2.4rem, 4.4vw, 3.9rem); line-height: 1.02; font-weight: 650; }
+  .hero-t span { display: block; color: var(--color-soft); }
+  .hero-lede { margin-top: 28px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+
+  .hero-side { display: grid; gap: 16px; }
+  .who { padding: 22px; background: color-mix(in srgb, var(--color-raised) 92%, transparent); backdrop-filter: blur(6px); }
+  .who-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .who-seed { font-size: 0.8rem; color: var(--color-soft); border: 1px solid var(--color-line-2); border-radius: 999px; padding: 3px 10px; }
+  .who-seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 16px; padding: 4px; border-radius: 999px; background: var(--color-night); border: 1px solid var(--color-line); }
+  .seg { appearance: none; border: 0; background: transparent; color: var(--color-soft); font: 600 0.92rem var(--font-sans); min-height: 40px; border-radius: 999px; cursor: pointer; transition: background-color .2s ease-out, color .2s ease-out; }
+  .seg:hover { color: var(--color-mist); }
+  .seg[aria-pressed="true"] { background: var(--accent); color: var(--color-night); }
+  .who-body { display: flex; gap: 18px; align-items: center; margin-top: 20px; }
+  .who-mark { display: inline-flex; flex: none; }
+  .who-mark :global(svg) { width: 100%; height: 100%; }
+  .who-head { font-size: 1.15rem; line-height: 1.4; font-weight: 500; }
+
+  .proof { padding: 22px; background: color-mix(in srgb, var(--color-raised) 92%, transparent); backdrop-filter: blur(6px); }
+  .proof-list { list-style: none; padding: 0; margin: 12px 0 0; }
+  .proof-list a { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: start; padding: 12px 0; border-top: 1px solid var(--color-line); text-decoration: none; }
+  .proof-list li:first-child a { border-top: 0; }
+  .proof-n { font-size: 1.9rem; line-height: 1.1; font-weight: 500; color: var(--color-mist); }
+  .proof-l { color: var(--color-soft); font-size: 0.98rem; line-height: 1.45; }
+  .proof-list a:hover .proof-l { color: var(--color-mist); }
+
+  .sec { padding-top: 112px; display: grid; gap: 36px; }
+  .res { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--color-line); }
+  .res-row { display: grid; grid-template-columns: 56px 150px minmax(0, 1fr) 44px; gap: 28px; align-items: center; padding: 26px 0; border-bottom: 1px solid var(--color-line); }
+  .res-n { font-size: clamp(2.6rem, 4vw, 3.6rem); font-weight: 500; line-height: 1; }
+  .res-l { font-size: 1.2rem; line-height: 1.45; }
+  .res-t .meta { margin-top: 6px; }
+  .res-go { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--color-line-2); color: var(--color-soft); }
+  .res-go:hover { border-color: var(--accent); color: var(--accent); }
+  .more { justify-self: start; }
+
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--color-line); }
+  .step { padding: 26px 26px 6px 0; display: grid; gap: 10px; align-content: start; position: relative; }
+  .step::before { content: ""; position: absolute; top: -1px; left: 0; width: 40px; height: 2px; background: var(--accent); }
+  .step-n { color: var(--color-soft); font-size: 0.9rem; }
+  .step-t { font-size: 1.3rem; font-weight: 650; }
+  .step p { color: var(--color-soft); }
+  .ia { max-width: 70ch; }
+
+  .prod { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .shot { display: grid; text-decoration: none; border-radius: 20px; overflow: hidden; border: 1px solid var(--color-line); background: var(--color-raised); transition: border-color .2s ease-out; }
+  .shot:hover { border-color: var(--color-line-2); }
+  .shot img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+  .shot-cap { display: grid; gap: 4px; padding: 18px 22px 22px; }
+  .shot-cap b { font-size: 1.3rem; }
+  .shot-cap span { color: var(--color-soft); }
+  .prod-more { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .prod-more a { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 10px; border: 1px solid var(--color-line-2); border-radius: 999px; text-decoration: none; font-weight: 500; }
+  .prod-more a:hover { border-color: var(--color-soft); }
+  .prod-more .status { gap: 0; }
+
+  .close { position: relative; overflow: hidden; padding: clamp(32px, 6vw, 72px); }
+  .close :global(.close-field) { left: 45%; opacity: 0.7; }
+  .close-in { position: relative; display: grid; gap: 18px; max-width: 640px; }
+  .close-t { font-size: clamp(2.2rem, 4.4vw, 3.6rem); line-height: 1.04; font-weight: 650; }
+  .close .actions { margin-top: 10px; }
+
+  @media (max-width: 1023px) {
+    .hero-in { grid-template-columns: 1fr; gap: 40px; padding-block: 48px 56px; }
+    .hero :global(.hero-field) { left: 0; top: 40%; opacity: 0.5; }
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 699px) {
+    .sec { padding-top: 80px; }
+    .res-row { grid-template-columns: 40px minmax(0, 1fr) 44px; gap: 14px 16px; }
+    .res-row :global(.mark) { width: 40px !important; height: 40px !important; }
+    .res-n { grid-column: 2; }
+    .res-t { grid-column: 1 / -1; }
+    .res-go { grid-column: 3; grid-row: 1; }
+    .steps { grid-template-columns: 1fr; }
+    .prod { grid-template-columns: 1fr; }
+    .who-seg { grid-template-columns: repeat(2, 1fr); border-radius: 20px; }
+    .seg { border-radius: 16px; }
+    .close :global(.close-field) { display: none; }
+  }
+</style>

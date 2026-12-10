@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T22:02:23.825327Z",
+  "title": "Design System: Dyna Solutions",
+  "extensions": {
+    "colorMeta": {
+      "night": {
+        "role": "neutral",
+        "displayName": "Noite Índigo",
+        "canonical": "#0e1024"
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "#ece9f7"
+      },
+      "soft": {
+        "role": "neutral",
+        "displayName": "Soft",
+        "canonical": "#a3a6c7"
+      },
+      "solar": {
+        "role": "primary",
+        "displayName": "Solar (acento Negócio)",
+        "canonical": "#ffd84d"
+      },
+      "lime": {
+        "role": "secondary",
+        "displayName": "Lime (acento Ideia)",
+        "canonical": "#b7f15a"
+      },
+      "sea": {
+        "role": "secondary",
+        "displayName": "Sea (acento Empresa / no ar)",
+        "canonical": "#00c2b3"
+      },
+      "iris": {
+        "role": "tertiary",
+        "displayName": "Iris (harmonia generativa)",
+        "canonical": "#7a3fee"
+      },
+      "azure": {
+        "role": "tertiary",
+        "displayName": "Azure (harmonia / open source)",
+        "canonical": "#4a7cff"
+      }
+    },
+    "focusRing": "outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px;",
+    "motion": "Campo de pontos animado por canvas; parado com prefers-reduced-motion. Botões: transição de cor 0.2s ease-out."
+  },
+  "components": [
+    {
+      "name": "Botão principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Pílula no acento do perfil; hover mist.",
+      "html": "<a class=\"btn btn-primary\" href=\"#\">Falar no WhatsApp</a>",
+      "css": ".btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border-radius:999px;font-weight:600}.btn-primary{background:#ffd84d;color:#0e1024}"
+    },
+    {
+      "name": "Botão fantasma",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Pílula com borda line-2.",
+      "html": "<a class=\"btn btn-ghost\" href=\"#\">Ver resultados</a>",
+      "css": ".btn-ghost{border:1px solid #363b66;color:#ece9f7}"
+    },
+    {
+      "name": "Painel",
+      "kind": "container",
+      "refersTo": "panel",
+      "description": "Superfície raised com borda line e raio 20px.",
+      "html": "<div class=\"panel\">…</div>",
+      "css": ".panel{background:#141733;border:1px solid #262a4d;border-radius:20px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A assinatura que se calcula",
+    "overview": "Consultoria sênior em noite índigo. Um seed por perfil gera marca, campo de pontos e acento; a prova vem em resultados medidos ligados a cases."
+  }
+}

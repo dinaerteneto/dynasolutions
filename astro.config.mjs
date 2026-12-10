@@ -8,6 +8,7 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://dynasolutions.com.br',
+  redirects: { '/micro-saas': '/produtos' },
   vite: {
     plugins: [tailwindcss()]
   },

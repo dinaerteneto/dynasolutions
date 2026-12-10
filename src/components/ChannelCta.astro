@@ -1,0 +1,10 @@
+---
+import { channels, channelOrder } from "../data/services";
+import Arrow from "./Arrow.astro";
+---
+{channelOrder.map((c) => (
+  <a href={channels[c].cta.href} data-for-canal={c} class="btn btn-primary" rel={channels[c].cta.href.startsWith("http") ? "noopener" : undefined}
+     download={c === "recrutador" ? "" : undefined}>
+    {channels[c].cta.label}<Arrow />
+  </a>
+))}

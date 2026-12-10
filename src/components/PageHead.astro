@@ -1,0 +1,22 @@
+---
+import Field from "./Field.astro";
+const { title, kicker } = Astro.props;
+---
+<header class="ph">
+  <Field class="ph-field" />
+  <div class="wrap ph-in">
+    <h1 class="ph-t">{title}</h1>
+    {Astro.slots.has("default") && <p class="lede"><slot /></p>}
+    {kicker && <p class="meta ph-k">{kicker}</p>}
+    {Astro.slots.has("after") && <div class="ph-after"><slot name="after" /></div>}
+  </div>
+</header>
+<style>
+  .ph { position: relative; overflow: hidden; border-bottom: 1px solid var(--color-line); }
+  .ph :global(.ph-field) { left: 50%; opacity: 0.75; }
+  .ph-in { position: relative; display: grid; gap: 18px; padding-block: 72px 64px; }
+  .ph-k { color: var(--color-soft); }
+  .ph-t { font-size: clamp(2.6rem, 5vw, 4.2rem); line-height: 1.02; font-weight: 650; max-width: 16ch; }
+  .ph-after { margin-top: 8px; }
+  @media (max-width: 699px) { .ph :global(.ph-field) { display: none; } .ph-in { padding-block: 48px 40px; } }
+</style>

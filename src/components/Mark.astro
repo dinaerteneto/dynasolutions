@@ -1,0 +1,6 @@
+---
+import { markSVG } from "../lib/gen";
+const { seed, size = 48, label, class: cls = "" } = Astro.props;
+---
+<span class={`mark ${cls}`} data-gen-mark={seed} style={`width:${size}px;height:${size}px`} set:html={markSVG(seed, size, label)} />
+<style>.mark { display: inline-flex; flex: none; } .mark :global(svg) { width: 100%; height: 100%; }</style>

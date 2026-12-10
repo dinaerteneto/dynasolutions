@@ -1,0 +1,23 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import ProjectRow from "../components/ProjectRow.astro";
+import CloseCta from "../components/CloseCta.astro";
+import { byKind } from "../data/projects";
+const produtos = byKind("produto");
+---
+<Base title="Produtos · Dinaerte Neto | Dyna Solutions" description="Sistemas que Dinaerte Neto criou, colocou no ar e mantém: Sisnanceiro, VendaPop, Cremosinho do Gás, Checkin, Casa de Aluguel e mais.">
+  <PageHead title="Produtos que eu mantenho no ar" kicker="Produtos próprios">
+    Criei, coloquei no ar e opero cada um destes. Se a sua ideia parece com algum, boa parte do caminho já está andado.
+    <div slot="after" class="legend" aria-label="Legenda de estado">
+      <span class="status" data-status="no-ar">No ar</span>
+      <span class="status" data-status="piloto">Piloto ou em desenvolvimento</span>
+      <span class="status" data-status="open-source">Open source</span>
+    </div>
+  </PageHead>
+  <section class="wrap">
+    {produtos.map((p) => <ProjectRow p={p} detail headingLevel={2} />)}
+  </section>
+  <CloseCta title="Quer tirar uma ideia do papel?" text="MVP ou Micro-SaaS em escopo fechado, com usuários reais e deploy feito." href="https://wa.me/5579981393307?text=Ol%C3%A1%2C%20tenho%20uma%20ideia%20de%20produto." label="Contar minha ideia" />
+</Base>
+<style>.legend { display: flex; flex-wrap: wrap; gap: 8px 24px; }</style>

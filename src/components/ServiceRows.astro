@@ -1,0 +1,42 @@
+---
+import Mark from "./Mark.astro";
+import { services } from "../data/services";
+import { projects } from "../data/projects";
+const nameOf = (slug: string) => projects.find((p) => p.slug === slug)?.name ?? slug;
+const { compact = false, level = 3 } = Astro.props;
+const H = level === 2 ? "h2" : "h3";
+---
+<ol class="svc-list">
+  {services.map((s) => (
+    <li class="svc" data-ch={s.channels.join(" ")} id={compact ? undefined : s.slug}>
+      <Mark seed={`servico:${s.slug}`} size={44} />
+      <div class="svc-body">
+        <H class="svc-title">{s.title}</H>
+        <p class="svc-tag">{s.tagline}</p>
+        {!compact && <p class="svc-detail">{s.detail}</p>}
+        <p class="svc-proof"><span class="meta">Feito em</span>{s.proof.map((slug) => <a href={`/portfolio#${slug}`}>{nameOf(slug)}</a>)}</p>
+      </div>
+      <a class="btn btn-ghost svc-go" href={`/contato?assunto=${s.slug}`}>Conversar</a>
+    </li>
+  ))}
+</ol>
+<style>
+  .svc-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--color-line); }
+  .svc { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 22px; align-items: start; padding: 26px 0; border-bottom: 1px solid var(--color-line); scroll-margin-top: 96px; }
+  .svc :global(.mark) { opacity: 0.55; transition: opacity .3s ease-out; }
+  :global(html[data-canal="negocio"]) .svc[data-ch~="negocio"] :global(.mark),
+  :global(html[data-canal="ideia"]) .svc[data-ch~="ideia"] :global(.mark),
+  :global(html[data-canal="empresa"]) .svc[data-ch~="empresa"] :global(.mark) { opacity: 1; }
+  .svc-title { font-size: 1.4rem; font-weight: 650; }
+  .svc-tag { margin-top: 4px; color: var(--color-soft); }
+  .svc-detail { margin-top: 10px; color: var(--color-soft); max-width: 68ch; }
+  .svc-proof { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; font-size: 0.95rem; }
+  .svc-proof a { color: var(--color-mist); text-decoration: underline; text-decoration-color: var(--color-line-2); }
+  .svc-proof a:hover { text-decoration-color: var(--accent); }
+  .svc-go { min-height: 44px; }
+  @media (max-width: 699px) {
+    .svc { grid-template-columns: 36px minmax(0, 1fr); gap: 14px; }
+    .svc :global(.mark) { width: 36px !important; height: 36px !important; }
+    .svc-go { grid-column: 2; justify-self: start; }
+  }
+</style>

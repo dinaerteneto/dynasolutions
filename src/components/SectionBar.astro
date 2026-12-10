@@ -1,0 +1,14 @@
+---
+/** Cabeçalho de seção: título grande e linha de apoio, sem rótulo acima. */
+const { title, id, level = 2 } = Astro.props;
+const Tag = level === 1 ? "h1" : "h2";
+---
+<div class="sh" id={id}>
+  <Tag class={level === 1 ? "sh-t sh-t1" : "sh-t"}>{title}</Tag>
+  {Astro.slots.has("default") && <p class="lede sh-lede"><slot /></p>}
+</div>
+<style>
+  .sh { scroll-margin-top: 96px; display: grid; gap: 14px; }
+  .sh-t { font-size: clamp(2rem, 3.6vw, 3rem); font-weight: 650; line-height: 1.05; }
+  .sh-t1 { font-size: clamp(2.6rem, 5vw, 4.2rem); }
+</style>
