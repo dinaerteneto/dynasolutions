@@ -30,5 +30,5 @@ Signature interaction: trocar o canal regenera a marca, o campo de pontos e o ac
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
 ## Unresolved
-- Domínio final da Casa de Aluguel.
+- Sisnanceiro fora do ar (2026-12-11): link removido do site e da loja; card ainda diz "Em produção" e chip "Sistemas no ar 05" o conta.
 - Screenshots faltando: DynaApply, Devolutiva DISC, Cremosinho, Checkin, listunsub (marcas geradas cobrem a ausência).
