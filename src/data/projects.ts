@@ -42,7 +42,7 @@ export const projects: Project[] = [
     solution: "Laravel 12 + React + PostgreSQL em módulos DDD. IA categoriza lançamentos, importa extratos e responde pelo Telegram. RLS no banco isola cada conta.",
     result: "Em produção com dashboard, extrato, cartão de crédito, metas e bot no Telegram para lançar gastos conversando.",
     stack: ["Laravel", "React", "PostgreSQL", "Redis", "LLM", "Telegram"],
-    screenshot: "/portfolio-sisnanceiro.png", url: "https://sisnanceiro.dynasolutions.com.br/",
+    screenshot: "/portfolio-sisnanceiro.png",
   },
   {
     slug: "vendapop", name: "VendaPop", kind: "produto", status: "no-ar", year: "2025–2026", sector: "Varejo",
@@ -76,7 +76,7 @@ export const projects: Project[] = [
     solution: "Yii 2 com motor de coleta de anúncios públicos, filtro por estado, moderação de anúncios, rotinas agendadas e newsletter.",
     result: "No ar, migrando de temporada para aluguel residencial nos 9 estados do Nordeste.",
     stack: ["PHP", "Yii 2", "MySQL", "Scrapers", "Cron"],
-    screenshot: "/portfolio-casadetemporada.png", url: "https://casadetemporada.dynasolutions.com.br",
+    screenshot: "/portfolio-casadetemporada.png", url: "https://casadealuguel.com.br",
   },
   {
     slug: "devolutiva-disc", name: "Devolutiva DISC", kind: "produto", status: "piloto", year: "2026", sector: "Coaching",
