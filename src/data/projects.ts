@@ -60,6 +60,7 @@ export const projects: Project[] = [
     solution: "PWA instalável (cliente, painel e entregador) com backend próprio, uma revenda por endereço e tela de novidades a cada versão.",
     result: "Em uso, com versões publicadas e changelog para o cliente final.",
     stack: ["PWA", "React", "TypeScript", "Docker"],
+    screenshot: "/cremosinho-app.webp", url: "https://cremosinho.dynasolutions.com.br",
   },
   {
     slug: "checkin", name: "Checkin", kind: "produto", status: "no-ar", year: "2026", sector: "Esporte",
