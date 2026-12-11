@@ -76,7 +76,7 @@ export const projects: Project[] = [
     solution: "Yii 2 com motor de coleta de anúncios públicos, filtro por estado, moderação de anúncios, rotinas agendadas e newsletter.",
     result: "No ar, migrando de temporada para aluguel residencial nos 9 estados do Nordeste.",
     stack: ["PHP", "Yii 2", "MySQL", "Scrapers", "Cron"],
-    screenshot: "/portfolio-casadetemporada.png", url: "https://casadealuguel.com.br",
+    screenshot: "/casadealuguel-home.webp", url: "https://casadealuguel.com.br",
   },
   {
     slug: "devolutiva-disc", name: "Devolutiva DISC", kind: "produto", status: "piloto", year: "2026", sector: "Coaching",
@@ -85,6 +85,7 @@ export const projects: Project[] = [
     solution: "Cadeia de modelos com fallback (Claude, Gemini, OpenRouter), reaproveitamento por hash do conteúdo e validação antes de qualquer custo de IA.",
     result: "Em piloto com coaches.",
     stack: ["Python", "LLM", "Agno", "PDF", "Docker"],
+    screenshot: "/disc-home.webp",
   },
   {
     slug: "dyna-apply", name: "DynaApply", kind: "produto", status: "em-desenvolvimento", year: "2026", sector: "Carreira",
@@ -93,6 +94,7 @@ export const projects: Project[] = [
     solution: "Laravel 12 + React com InertiaJS, painel em Filament, parsing de documentos e IA, login com LinkedIn.",
     result: "Em desenvolvimento.",
     stack: ["Laravel 12", "React", "InertiaJS", "Filament", "LLM"],
+    screenshot: "/dynaapply-home.webp",
   },
   {
     slug: "listunsub", name: "listunsub", kind: "produto", status: "open-source", year: "2026", sector: "E-mail",
@@ -101,6 +103,7 @@ export const projects: Project[] = [
     solution: "Biblioteca Go sem dependências que lê os cabeçalhos List-Unsubscribe (RFC 2369 e 8058) e CLI que varre a caixa no Gmail e no Outlook.",
     result: "Publicado no GitHub, versão 0.8.",
     stack: ["Go", "CLI", "Gmail API", "Outlook", "MIT"],
+    screenshot: "/listunsub-cli.webp",
     repo: "https://github.com/dinaerteneto/listunsub",
   },
 
