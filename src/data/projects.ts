@@ -69,6 +69,7 @@ export const projects: Project[] = [
     solution: "PWA com pré-check-in do responsável, check-in no campo funcionando offline, eventos recorrentes, push de aviso e lembrete.",
     result: "Versão 1.0 em uso pelo clube, com relatório dos quatro números que importam para o treinador.",
     stack: ["PWA", "Offline-first", "Web Push", "Docker"],
+    screenshot: "/checkin-app.webp",
   },
   {
     slug: "casadealuguel", name: "Casa de Aluguel", kind: "produto", status: "no-ar", year: "2021–2026", sector: "Imóveis",

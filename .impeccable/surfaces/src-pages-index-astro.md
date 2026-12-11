@@ -31,4 +31,4 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
 ## Unresolved
 - Sisnanceiro fora do ar (2026-12-11): link removido do site e da loja; card ainda diz "Em produção" e chip "Sistemas no ar 05" o conta.
-- Screenshots faltando: Checkin (marcas geradas cobrem a ausência).
+- Screenshots: todos os produtos têm print (Checkin anonimizado, sem link público porque a URL revela o clube).
