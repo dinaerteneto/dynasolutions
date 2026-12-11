@@ -15,7 +15,7 @@ export const services: Service[] = [
     slug: "whatsapp", title: "Loja e catálogo com pedido no WhatsApp", channels: ["negocio"],
     tagline: "Seu cliente escolhe, monta a sacola e o pedido chega pronto no seu WhatsApp.",
     detail: "Catálogo com fotos, preços e categorias, sacola e pedido fechado no WhatsApp, sem taxa de gateway. Funciona como app no celular do cliente.",
-    proof: ["vendapop", "santaagua"],
+    proof: ["vendapop", "loja-agua"],
   },
   {
     slug: "automacao", title: "Automação e robôs (RPA)", channels: ["negocio", "empresa"],
@@ -27,7 +27,7 @@ export const services: Service[] = [
     slug: "sistema", title: "Sistema sob medida para a sua operação", channels: ["negocio"],
     tagline: "Pedidos, entregas, agenda, orçamentos: o sistema que a sua rotina pede.",
     detail: "Do caderno e da planilha para um painel simples, com app para quem está na rua quando precisa. Exemplos reais: entregas, pedido de gás, presença em clube, orçamentos de indústria.",
-    proof: ["mogiana", "cremosinho", "checkin", "stilemetais"],
+    proof: ["gestao-entregas", "cremosinho", "checkin", "industria-metais"],
   },
   {
     slug: "site", title: "Sites e páginas de venda", channels: ["negocio", "ideia"],
@@ -57,7 +57,7 @@ export const services: Service[] = [
     slug: "squad", title: "Desenvolvedor sênior sob demanda", channels: ["empresa"],
     tagline: "Engenharia sênior full-stack entrando no seu time ou agência.",
     detail: "Destravo entregas, reviso arquitetura e elevo a barra técnica sem o custo de uma contratação fixa. PHP, Node/TypeScript, Python, Go, Rails, .NET, Kotlin e Flutter.",
-    proof: ["ecommerce-b2b", "acheistudios", "busca-medicamentos"],
+    proof: ["ecommerce-b2b", "marketplace-estudios", "busca-medicamentos"],
   },
   {
     slug: "diagnostico", title: "Diagnóstico de arquitetura e código", channels: ["empresa", "ideia"],
@@ -75,7 +75,7 @@ export const services: Service[] = [
     slug: "legado", title: "Modernização de sistema legado", channels: ["empresa", "negocio"],
     tagline: "O sistema antigo continua funcionando enquanto melhora por dentro.",
     detail: "Evolução incremental de PHP antigo, Yii 1/2 e afins: correções, novas regras, telas novas e migração de servidor sem parar a operação.",
-    proof: ["stilemetais", "decolecompremios"],
+    proof: ["industria-metais", "fidelidade-postos"],
   },
 ];
 
