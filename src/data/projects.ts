@@ -42,7 +42,7 @@ export const projects: Project[] = [
     solution: "Laravel 12 + React + PostgreSQL em módulos DDD. IA categoriza lançamentos, importa extratos e responde pelo Telegram. RLS no banco isola cada conta.",
     result: "Em produção com dashboard, extrato, cartão de crédito, metas e bot no Telegram para lançar gastos conversando.",
     stack: ["Laravel", "React", "PostgreSQL", "Redis", "LLM", "Telegram"],
-    screenshot: "/portfolio-sisnanceiro.png",
+    screenshot: "/sisnanceiro-jarras.webp",
   },
   {
     slug: "vendapop", name: "VendaPop", kind: "produto", status: "no-ar", year: "2025–2026", sector: "Varejo",
