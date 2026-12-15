@@ -81,20 +81,10 @@ const EMAIL = "dinaerteneto@gmail.com";
     btn.disabled = true;
     btn.textContent = "Enviando…";
     try {
-      const grecaptcha = (window as any).grecaptcha;
-      const token = new Promise<string>((resolve, reject) =>
-        grecaptcha.ready(() => grecaptcha.execute(SITE_KEY, { action: "contact" }).then(resolve, reject)));
-      const limite = new Promise<never>((_, reject) => setTimeout(() => reject(new Error("timeout")), 10000));
-      tokenInput.value = await Promise.race([token, limite]);
+      await new Promise<void>((resolve) => (window as any).grecaptcha.ready(resolve));
+      tokenInput.value = await (window as any).grecaptcha.execute(SITE_KEY, { action: "contact" });
     } catch {
-      // O PHP recusa envio sem token: avisa aqui, sem perder o que foi digitado.
-      fb.dataset.kind = "error";
-      fb.textContent = "Não consegui fazer a verificação de segurança. Desative o bloqueador de scripts e tente de novo, ou fale pelo WhatsApp.";
-      fb.hidden = false;
-      fb.scrollIntoView({ block: "center" });
-      btn.disabled = false;
-      btn.textContent = "Enviar mensagem";
-      return;
+      // reCAPTCHA indisponível: envia mesmo assim, o PHP valida pelo honeypot
     }
     form.submit();
   });
