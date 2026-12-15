@@ -140,6 +140,7 @@ Profundidade por degrau de superfície e borda, não por sombra. Painéis são `
 - **field 12px**: campos de formulário.
 - **chip 8px**: anel de foco e elementos pequenos.
 - A marca em espiral é o único elemento orgânico.
+- **Logo (DS)**: símbolo fixo, `src/components/Logo.astro`, no cabeçalho, rodapé e favicon. Não muda com o perfil. A espiral fica no seletor de perfil, nos serviços e nos cases. Arquivos em `brand/4-ds/`.
 
 ## Components
 

@@ -20,7 +20,9 @@ const {
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <link rel="canonical" href={canonical ?? Astro.url.href} />
-    <link rel="icon" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/albert-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <script is:inline>
       try {
@@ -30,7 +32,7 @@ const {
     </script>
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org", "@type": "ProfessionalService",
-      name: "Dyna Solutions", url: "https://dynasolutions.com.br",
+      name: "Dyna Solutions", url: "https://dynasolutions.com.br", logo: "https://dynasolutions.com.br/logo.png",
       description: "Engenharia de software sênior: sistemas sob medida, integrações, automação e produtos com IA.",
       areaServed: "BR", address: { "@type": "PostalAddress", addressLocality: "Aracaju", addressRegion: "SE", addressCountry: "BR" },
       founder: { "@type": "Person", name: "Dinaerte Neto", jobTitle: "Engenheiro de Software Sênior", sameAs: ["https://www.linkedin.com/in/dinaerte-neto", "https://github.com/dinaerteneto"] },

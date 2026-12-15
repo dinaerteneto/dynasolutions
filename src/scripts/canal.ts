@@ -68,7 +68,7 @@ function apply(canal: string, animate: boolean) {
   try { localStorage.setItem(KEY, canal); } catch {}
   document.querySelectorAll<HTMLElement>("[data-set-canal]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.setCanal === canal)));
   const seed = `dynasolutions:${canal}`;
-  document.querySelectorAll<HTMLElement>("[data-brand-mark] [data-gen-mark], [data-canal-mark]").forEach((el) => {
+  document.querySelectorAll<HTMLElement>("[data-canal-mark]").forEach((el) => {
     const size = parseInt(el.style.width) || 40;
     el.innerHTML = markSVG(seed, size);
     el.dataset.genMark = seed;
