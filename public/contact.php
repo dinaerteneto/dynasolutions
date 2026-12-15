@@ -53,7 +53,13 @@ if (empty($config['password'])) {
 
 $recaptchaToken = trim($_POST['recaptcha_token'] ?? '');
 $recaptchaSecret = $config['recaptcha_secret'] ?? '';
-if ($recaptchaToken !== '' && $recaptchaSecret !== '') {
+if ($recaptchaSecret !== '') {
+    if ($recaptchaToken === '') {
+        error_log('[contact.php] reCAPTCHA token missing');
+        header('Location: /contato?status=error&msg=' . urlencode('Verificação de segurança ausente.'));
+        exit;
+    }
+
     $ch = curl_init('https://www.google.com/recaptcha/api/siteverify');
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
     curl_setopt($ch, CURLOPT_POST, true);
