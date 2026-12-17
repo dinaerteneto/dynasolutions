@@ -19,6 +19,9 @@ const IP_LIMIT = 3;                  // envios por IP
 const IP_WINDOW = 600;               // em 10 minutos
 const GLOBAL_LIMIT = 20;             // envios no total
 const GLOBAL_WINDOW = 3600;          // em 1 hora
+const EMAIL_LIMIT = 1;               // envios por e-mail de remetente
+const EMAIL_WINDOW = 600;            // em 10 minutos
+const DUPLICATE_WINDOW = 86400;      // mesma mensagem do mesmo e-mail em 24h não é reenviada
 const MAX_LINKS = 2;
 const MAX_MESSAGE_LENGTH = 5000;
 
@@ -55,7 +58,7 @@ function request_host_allowed(array $allowed): bool
 /**
  * Janela deslizante guardada num arquivo. Retorna false se o limite estourou.
  */
-function rate_limit_hit(string $key, int $limit, int $window): bool
+function rate_limit_hit(string $key, int $limit, int $window, bool $record = true): bool
 {
     $dir = sys_get_temp_dir() . '/dyna-contact-rl';
     if (!is_dir($dir)) {
@@ -72,7 +75,7 @@ function rate_limit_hit(string $key, int $limit, int $window): bool
     $hits = json_decode(stream_get_contents($fh) ?: '[]', true) ?: [];
     $hits = array_values(array_filter($hits, fn($t) => is_int($t) && $t > $now - $window));
     $ok = count($hits) < $limit;
-    if ($ok) {
+    if ($ok && $record) {
         $hits[] = $now;
     }
     ftruncate($fh, 0);
@@ -191,6 +194,17 @@ if (preg_match_all('~https?://|www\.~i', $message) > MAX_LINKS) {
     $reject('links', 'Mensagem com links demais. Remova alguns e envie de novo.');
 }
 
+// Mesma mensagem do mesmo remetente: responde "enviado" sem mandar outro e-mail.
+$senderKey = 'email:' . strtolower($email);
+$duplicateKey = 'dup:' . strtolower($email) . "\n" . preg_replace('/\s+/u', ' ', mb_strtolower($message));
+if (!rate_limit_hit($duplicateKey, 1, DUPLICATE_WINDOW, false)) {
+    error_log("[contact.php] blocked ip=$ip reason=duplicate");
+    back('', 'success');
+}
+if (!rate_limit_hit($senderKey, EMAIL_LIMIT, EMAIL_WINDOW, false)) {
+    $reject('rate-email', 'Você enviou uma mensagem há pouco. Aguarde alguns minutos ou fale pelo WhatsApp.');
+}
+
 // Conta o envio só depois de passar pelas checagens, para não punir quem errou um campo.
 if (!rate_limit_hit('ip:' . $ip, IP_LIMIT, IP_WINDOW)) {
     $reject('rate-ip', 'Muitos envios seguidos. Tente de novo em alguns minutos.');
@@ -220,6 +234,9 @@ try {
     $mail->Body = "Nome: $name\nE-mail: $email\nIP: $ip\n\nMensagem:\n$message\n";
 
     $mail->send();
+    // Registra só depois do envio, para uma falha de SMTP não travar a nova tentativa.
+    rate_limit_hit($senderKey, EMAIL_LIMIT, EMAIL_WINDOW);
+    rate_limit_hit($duplicateKey, 1, DUPLICATE_WINDOW);
     error_log("[contact.php] sent ip=$ip");
     back('', 'success');
 } catch (Exception $e) {
