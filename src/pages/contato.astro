@@ -3,6 +3,8 @@ import Base from "../layouts/Base.astro";
 import PageHead from "../components/PageHead.astro";
 const WHATSAPP = "5579981393307";
 const EMAIL = "dinaerteneto@gmail.com";
+// Site key pública do Cloudflare Turnstile. Vazia = widget desligado (servidor ainda aplica as outras checagens).
+const TURNSTILE_SITE_KEY = "";
 ---
 <Base title="Contato · Dinaerte Neto | Dyna Solutions" description="Fale com Dinaerte Neto pelo WhatsApp, e-mail ou formulário. Resposta pessoal em até 24h.">
   <PageHead title="Vamos conversar" kicker="Resposta pessoal em até 24h">
@@ -14,12 +16,13 @@ const EMAIL = "dinaerteneto@gmail.com";
       <div id="form-feedback" class="feedback" role="status" hidden></div>
       <form action="/contact.php" method="POST" id="form" class="form">
         <input type="text" name="_website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-        <input type="hidden" name="recaptcha_token" id="recaptcha-token" />
+        <input type="hidden" name="_ts" id="form-ts" />
         <label class="field"><span>Seu nome</span><input required name="name" autocomplete="name" /></label>
         <label class="field"><span>Seu e-mail</span><input required type="email" name="email" autocomplete="email" /></label>
         <label class="field"><span>O que você precisa</span><textarea required name="message" rows="6" id="message"></textarea></label>
+        {TURNSTILE_SITE_KEY && <div class="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY} data-action="contact" data-theme="dark" data-language="pt-br"></div>}
         <button type="submit" id="submit-btn" class="btn btn-primary">Enviar mensagem</button>
-        <p class="fine">Protegido por reCAPTCHA. Seus dados servem só para eu responder.</p>
+        <p class="fine">Seus dados servem só para eu responder.</p>
       </form>
     </div>
     <div class="side">
@@ -36,9 +39,8 @@ const EMAIL = "dinaerteneto@gmail.com";
   </section>
 </Base>
 
-<script is:inline src="https://www.google.com/recaptcha/api.js?render=6Le7YhotAAAAAFRYNbc3S4PsrDUej96lSXTqszQN"></script>
+{TURNSTILE_SITE_KEY && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 <script>
-  const SITE_KEY = "6Le7YhotAAAAAFRYNbc3S4PsrDUej96lSXTqszQN";
   const assuntos: Record<string, string> = {
     diagnostico: "Quero um diagnóstico de arquitetura e código.",
     whatsapp: "Quero uma loja ou catálogo com pedido no WhatsApp.",
@@ -73,20 +75,22 @@ const EMAIL = "dinaerteneto@gmail.com";
 
   const form = document.getElementById("form") as HTMLFormElement | null;
   const btn = document.getElementById("submit-btn") as HTMLButtonElement | null;
-  const tokenInput = document.getElementById("recaptcha-token") as HTMLInputElement | null;
+  const tsInput = document.getElementById("form-ts") as HTMLInputElement | null;
+  if (tsInput) tsInput.value = String(Date.now());
 
-  form?.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    if (!btn || !tokenInput) return;
+  form?.addEventListener("submit", (e) => {
+    if (!btn || !fb) return;
+    const widget = form.querySelector(".cf-turnstile");
+    const token = form.querySelector<HTMLInputElement>('input[name="cf-turnstile-response"]')?.value;
+    if (widget && !token) {
+      e.preventDefault();
+      fb.dataset.kind = "error";
+      fb.textContent = "Aguarde a verificação de segurança terminar e envie de novo.";
+      fb.hidden = false;
+      return;
+    }
     btn.disabled = true;
     btn.textContent = "Enviando…";
-    try {
-      await new Promise<void>((resolve) => (window as any).grecaptcha.ready(resolve));
-      tokenInput.value = await (window as any).grecaptcha.execute(SITE_KEY, { action: "contact" });
-    } catch {
-      // reCAPTCHA indisponível: envia mesmo assim, o PHP valida pelo honeypot
-    }
-    form.submit();
   });
 </script>
 
